@@ -211,9 +211,9 @@ function NewForm() {
         if (["radio", "checkbox", "select"].includes(field.type)) {
           return field.validations && field.validations.length > 0
             ? field.validations.every(
-                (validation) =>
-                  validation.type && validation.value && validation.operator
-              )
+              (validation) =>
+                validation.type && validation.value && validation.operator
+            )
             : true;
         }
         return true;
@@ -1286,7 +1286,6 @@ function NewForm() {
               className={styles.formInput}
               label="Event Date"
               type="date"
-              style={{ width: "88%" }}
               value={data.eventDate}
               // Single-date picker: never a range.
               onChange={(date) =>
@@ -1302,7 +1301,6 @@ function NewForm() {
                 { label: "Paid", value: "Paid" },
                 { label: "Free", value: "Free" },
               ]}
-              style={{ width: "88%" }}
               value={data.eventType}
               onChange={(value) => onChangeEventType(value)}
             />
@@ -1327,7 +1325,6 @@ function NewForm() {
                     { label: "QR Code / UPI", value: "QR" },
                     { label: "External Payment Link", value: "Link" },
                   ]}
-                  style={{ width: "88%" }}
                   value={data.receiverDetails?.mode || "QR"}
                   onChange={(value) =>
                     onChangePaymentMode(value as "QR" | "Link")
@@ -1443,7 +1440,6 @@ function NewForm() {
                 { label: "Individual", value: "Individual" },
                 { label: "Team", value: "Team" },
               ]}
-              style={{ width: "88%" }}
               value={data.participationType}
               onChange={(value) => {
                 handleChangeParticipantType(value);
@@ -1572,17 +1568,17 @@ function NewForm() {
 
         {sections && sections !== undefined
           ? sections.map((section) => (
-              <div key={section._id} ref={scrollRef}>
-                <Section
-                  section={section}
-                  sections={sections}
-                  setsections={setsections}
-                  meta={paymentSection ? [paymentSection] : []}
-                  showAddButton={!section.isDisabled}
-                  disabled={section.isDisabled}
-                />
-              </div>
-            ))
+            <div key={section._id} ref={scrollRef}>
+              <Section
+                section={section}
+                sections={sections}
+                setsections={setsections}
+                meta={paymentSection ? [paymentSection] : []}
+                showAddButton={!section.isDisabled}
+                disabled={section.isDisabled}
+              />
+            </div>
+          ))
           : null}
 
         {paymentSection && (
