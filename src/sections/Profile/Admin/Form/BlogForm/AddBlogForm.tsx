@@ -478,7 +478,7 @@ function NewBlogForm() {
                 window.dispatchEvent(new Event('blog-updated'));
               }
 
-      
+
             } catch (error) {
               console.error("Error refreshing blogs after update:", error);
             }
@@ -515,7 +515,7 @@ function NewBlogForm() {
     try {
       setIsLoading(true);
       const response = await api.post("/api/gemini/summary", {
-         mediumLink: data.mediumLink 
+        mediumLink: data.mediumLink
       });
 
       const result = response.data;
@@ -565,7 +565,7 @@ function NewBlogForm() {
       setIsLoading(true);
 
       const response = await api.post("/api/gemini/autofill", {
-       mediumLink: data.mediumLink
+        mediumLink: data.mediumLink
       });
 
       const result = response.data;
@@ -825,7 +825,6 @@ function NewBlogForm() {
               className={styles.formInput}
               label="Publication Date"
               type="date"
-              style={{ width: "88%" }}
               value={data.blogDate}
               // The date picker hands over a Date. This read `e.target.value`,
               // which threw, so the publication date could never be changed
@@ -969,7 +968,7 @@ function NewBlogForm() {
                           >
                             Delete
                           </button>
-                       
+
                         </div>
                       }
                     />
