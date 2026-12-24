@@ -162,10 +162,16 @@ const EditProfile = ({ handleModalClose }: { handleModalClose: () => void }) => 
   if (!mounted) return null;
 
   return createPortal(
-    <div className={styles.modalOverlay} onClick={handleModalClose}>
+    <div
+      className={styles.modalOverlay}
+      // The press has to start on the backdrop. With onClick, selecting text in
+      // a field and letting go outside the card closed it and lost the edits.
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) handleModalClose();
+      }}
+    >
       <div
         className={styles.modalContent}
-        onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
         aria-labelledby="edit-profile-title"

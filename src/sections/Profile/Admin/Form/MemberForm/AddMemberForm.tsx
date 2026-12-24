@@ -145,8 +145,10 @@ function AddMemberForm({ onSuccess, onCancel }: AddMemberFormProps) {
   };
 
   const onAddOrUpdateMember = async () => {
-    setIsMicroLoading(true);
     if (isFormFilled()) {
+      // Only once there is something to send: the buttons are disabled while
+      // this is set, and the "fill all the fields" branch never clears it.
+      setIsMicroLoading(true);
       const isUpdating = Boolean(authCtx.memberData);
       try {
         const filteredData = filterData(data);
